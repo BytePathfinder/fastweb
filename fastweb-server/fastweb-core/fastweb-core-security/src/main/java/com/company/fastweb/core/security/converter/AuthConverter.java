@@ -25,25 +25,11 @@ public interface AuthConverter {
     /**
      * LoginUser -> LoginDTO
      */
-    @Mapping(target = "password", ignore = true)
-    @Mapping(target = "captcha", ignore = true)
-    @Mapping(target = "captchaKey", ignore = true)
-    @Mapping(target = "rememberMe", ignore = true)
     LoginDTO toDTO(LoginUser loginUser);
 
     /**
      * LoginDTO -> LoginVO
      */
-    @Mapping(target = "password", ignore = true)
-    @Mapping(target = "captcha", ignore = true)
-    @Mapping(target = "captchaKey", ignore = true)
-    @Mapping(target = "rememberMe", ignore = true)
-    @Mapping(target = "tokenType", constant = "Bearer")
-    @Mapping(target = "isFirstLogin", ignore = true)
-    @Mapping(target = "lastLoginTime", ignore = true)
-    @Mapping(target = "lastLoginIp", ignore = true)
-    @Mapping(target = "loginLocation", ignore = true)
-    @Mapping(target = "expiresIn", ignore = true)
     LoginVO toVO(LoginDTO dto);
 
     /**
@@ -54,7 +40,6 @@ public interface AuthConverter {
     /**
      * UserInfoDTO -> UserInfoVO
      */
-    @Mapping(target = "mobile", expression = "java(maskMobile(dto.getMobile()))")
     UserInfoVO toUserInfoVO(UserInfoDTO dto);
 
     /**

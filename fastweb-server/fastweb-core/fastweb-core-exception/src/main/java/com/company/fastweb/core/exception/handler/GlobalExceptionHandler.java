@@ -2,7 +2,9 @@ package com.company.fastweb.core.exception.handler;
 
 import com.company.fastweb.core.exception.BizException;
 import com.company.fastweb.core.exception.SystemException;
-import com.company.fastweb.core.exception.model.ApiResult;
+import com.company.fastweb.core.exception.ValidationException;
+import com.company.fastweb.core.exception.AuthException;
+import com.company.fastweb.core.common.model.ApiResult;
 import lombok.extern.slf4j.Slf4j;
 import org.slf4j.MDC;
 import org.springframework.http.HttpStatus;
@@ -37,7 +39,7 @@ public class GlobalExceptionHandler {
             ex.getCode(), ex.getMessage(), traceId, request.getRequestURI());
         
         return ResponseEntity.status(HttpStatus.BAD_REQUEST)
-            .body(ApiResult.error(ex.getCode(), ex.getMessage()));
+            .body(ApiResult.fail(ex.getCode(), ex.getMessage()).trace(traceId));
     }
 
     /**
@@ -50,7 +52,33 @@ public class GlobalExceptionHandler {
             ex.getCode(), ex.getMessage(), traceId, request.getRequestURI(), ex);
         
         return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
-            .body(ApiResult.error(ex.getCode(), ex.getMessage()));
+            .body(ApiResult.fail(ex.getCode(), ex.getMessage()).trace(traceId));
+    }
+
+    /**
+     * 参数校验异常处理
+     */
+    @ExceptionHandler(ValidationException.class)
+    public ResponseEntity<ApiResult<Object>> handleValidationException(ValidationException ex, HttpServletRequest request) {
+        String traceId = MDC.get("traceId");
+        log.warn("参数校验异常: code={}, message={}, traceId={}, uri={}", 
+            ex.getCode(), ex.getMessage(), traceId, request.getRequestURI());
+        
+        return ResponseEntity.status(HttpStatus.BAD_REQUEST)
+            .body(ApiResult.fail(ex.getCode(), ex.getMessage()).trace(traceId));
+    }
+
+    /**
+     * 认证异常处理
+     */
+    @ExceptionHandler(AuthException.class)
+    public ResponseEntity<ApiResult<Object>> handleAuthException(AuthException ex, HttpServletRequest request) {
+        String traceId = MDC.get("traceId");
+        log.warn("认证异常: code={}, message={}, traceId={}, uri={}", 
+            ex.getCode(), ex.getMessage(), traceId, request.getRequestURI());
+        
+        return ResponseEntity.status(HttpStatus.UNAUTHORIZED)
+            .body(ApiResult.fail(ex.getCode(), ex.getMessage()).trace(traceId));
     }
 
     /**
@@ -67,7 +95,7 @@ public class GlobalExceptionHandler {
         log.warn("参数校验异常: message={}, traceId={}, uri={}", message, traceId, request.getRequestURI());
         
         return ResponseEntity.status(HttpStatus.BAD_REQUEST)
-            .body(ApiResult.error("VALIDATION_ERROR", message));
+            .body(ApiResult.fail("VALIDATION_ERROR", message).trace(traceId));
     }
 
     /**
@@ -84,7 +112,7 @@ public class GlobalExceptionHandler {
         log.warn("参数校验异常: message={}, traceId={}, uri={}", message, traceId, request.getRequestURI());
         
         return ResponseEntity.status(HttpStatus.BAD_REQUEST)
-            .body(ApiResult.error("VALIDATION_ERROR", message));
+            .body(ApiResult.fail("VALIDATION_ERROR", message).trace(traceId));
     }
 
     /**
@@ -100,7 +128,7 @@ public class GlobalExceptionHandler {
         log.warn("参数绑定异常: message={}, traceId={}, uri={}", message, traceId, request.getRequestURI());
         
         return ResponseEntity.status(HttpStatus.BAD_REQUEST)
-            .body(ApiResult.error("VALIDATION_ERROR", message));
+            .body(ApiResult.fail("VALIDATION_ERROR", message).trace(traceId));
     }
 
     /**
@@ -113,7 +141,7 @@ public class GlobalExceptionHandler {
         log.warn("非法参数异常: message={}, traceId={}, uri={}", ex.getMessage(), traceId, request.getRequestURI());
         
         return ResponseEntity.status(HttpStatus.BAD_REQUEST)
-            .body(ApiResult.error("ILLEGAL_ARGUMENT", ex.getMessage()));
+            .body(ApiResult.fail("ILLEGAL_ARGUMENT", ex.getMessage()).trace(traceId));
     }
 
     /**
@@ -126,7 +154,7 @@ public class GlobalExceptionHandler {
         log.error("空指针异常: traceId={}, uri={}", traceId, request.getRequestURI(), ex);
         
         return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
-            .body(ApiResult.error("NULL_POINTER", "系统内部错误，请稍后重试。traceId=" + traceId));
+            .body(ApiResult.fail("NULL_POINTER", "系统内部错误，请稍后重试。traceId=" + traceId).trace(traceId));
     }
 
     /**
@@ -138,6 +166,6 @@ public class GlobalExceptionHandler {
         log.error("未知异常: traceId={}, uri={}", traceId, request.getRequestURI(), ex);
         
         return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
-            .body(ApiResult.error("SYSTEM_ERROR", "系统异常，请稍后重试。traceId=" + traceId));
+            .body(ApiResult.fail("SYSTEM_ERROR", "系统异常，请稍后重试。traceId=" + traceId).trace(traceId));
     }
 }

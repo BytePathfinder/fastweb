@@ -62,6 +62,8 @@
             <version>${project.version}</version>
         </dependency>
         
+        <!-- 临时注释掉有编译问题的模块 -->
+        <!--
         <dependency>
             <groupId>com.company</groupId>
             <artifactId>fastweb-core-security</artifactId>
@@ -74,15 +76,6 @@
             <version>${project.version}</version>
         </dependency>
         
-        <!-- fastweb-core-config 模块暂未实现，先注释掉 -->
-        <!--
-        <dependency>
-            <groupId>com.company</groupId>
-            <artifactId>fastweb-core-config</artifactId>
-            <version>${project.version}</version>
-        </dependency>
-        -->
-        
         <dependency>
             <groupId>com.company</groupId>
             <artifactId>fastweb-core-monitor</artifactId>
@@ -94,6 +87,37 @@
             <artifactId>fastweb-core-storage</artifactId>
             <version>${project.version}</version>
         </dependency>
+        
+        <dependency>
+            <groupId>com.company</groupId>
+            <artifactId>fastweb-core-tenant</artifactId>
+            <version>${project.version}</version>
+        </dependency>
+        
+        <dependency>
+            <groupId>com.company</groupId>
+            <artifactId>fastweb-core-message</artifactId>
+            <version>${project.version}</version>
+        </dependency>
+        
+        <dependency>
+            <groupId>com.company</groupId>
+            <artifactId>fastweb-core-task</artifactId>
+            <version>${project.version}</version>
+        </dependency>
+        
+        <dependency>
+            <groupId>com.company</groupId>
+            <artifactId>fastweb-core-audit</artifactId>
+            <version>${project.version}</version>
+        </dependency>
+        
+        <dependency>
+            <groupId>com.company</groupId>
+            <artifactId>fastweb-core-doc</artifactId>
+            <version>${project.version}</version>
+        </dependency>
+        -->
 
         <!-- Business Modules -->
         <!-- 暂时注释掉，等user和auth模块创建后再启用 -->

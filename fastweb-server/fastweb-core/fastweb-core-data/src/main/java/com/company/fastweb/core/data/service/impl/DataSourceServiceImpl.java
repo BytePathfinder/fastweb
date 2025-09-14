@@ -2,7 +2,7 @@ package com.company.fastweb.core.data.service.impl;
 
 import com.baomidou.dynamic.datasource.DynamicRoutingDataSource;
 import com.baomidou.dynamic.datasource.creator.DefaultDataSourceCreator;
-import com.baomidou.dynamic.datasource.spring.boot.autoconfigure.DataSourceProperty;
+import com.baomidou.dynamic.datasource.creator.DataSourceProperty;
 import com.company.fastweb.core.data.datasource.DataSourceContextHolder;
 import com.company.fastweb.core.data.model.vo.DataSourceInfoVO;
 import com.company.fastweb.core.data.service.DataSourceService;
@@ -75,12 +75,10 @@ public class DataSourceServiceImpl implements DataSourceService {
     @Override
     public DataSourceInfoVO getCurrentDataSource() {
         String currentKey = DataSourceContextHolder.getDataSource();
-        if (currentKey == null) {
-            currentKey = "master"; // 默认数据源
-        }
+        final String finalCurrentKey = currentKey != null ? currentKey : "master"; // 默认数据源
         
         return getAllDataSources().stream()
-                .filter(ds -> ds.getKey().equals(currentKey))
+                .filter(ds -> ds.getKey().equals(finalCurrentKey))
                 .findFirst()
                 .orElse(null);
     }

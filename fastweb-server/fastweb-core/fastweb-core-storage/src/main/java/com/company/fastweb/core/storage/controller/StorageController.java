@@ -16,6 +16,7 @@ import org.springframework.web.bind.annotation.*;
 
 import java.io.IOException;
 import java.util.List;
+import java.util.stream.Collectors;
 
 /**
  * 存储服务控制器
@@ -30,6 +31,11 @@ public class StorageController {
 
     private final StorageService storageService;
     private final StorageConverter storageConverter;
+    
+    public StorageController(StorageService storageService, StorageConverter storageConverter) {
+        this.storageService = storageService;
+        this.storageConverter = storageConverter;
+    }
 
     /**
      * 上传文件
@@ -45,7 +51,17 @@ public class StorageController {
                     form.file().getContentType()
             );
             
-            dto.setUrl(url);
+            dto = StorageObjectDTO.builder()
+                    .objectName(dto.getObjectName())
+                    .bucketName(dto.getBucketName())
+                    .size(dto.getSize())
+                    .contentType(dto.getContentType())
+                    .etag(dto.getEtag())
+                    .lastModified(dto.getLastModified())
+                    .url(url)
+                    .isDirectory(dto.getIsDirectory())
+                    .metadata(dto.getMetadata())
+                    .build();
             FileUploadVO vo = storageConverter.toUploadVO(dto);
             return ResponseEntity.ok(vo);
         } catch (IOException e) {
@@ -96,8 +112,15 @@ public class StorageController {
             @RequestParam String objectName) {
         FileInfoDTO dto = storageService.getFileInfo(bucketName, objectName);
         FileInfoVO vo = storageConverter.toVO(dto);
-        vo.setBucketName(bucketName);
-        return ResponseEntity.ok(vo);
+        return ResponseEntity.ok(FileInfoVO.builder()
+                .objectName(vo.getObjectName())
+                .bucketName(bucketName)
+                .size(vo.getSize())
+                .contentType(vo.getContentType())
+                .lastModified(vo.getLastModified())
+                .url(vo.getUrl())
+                .isDirectory(vo.getIsDirectory())
+                .build());
     }
 
     /**
@@ -109,9 +132,20 @@ public class StorageController {
             @RequestParam(required = false) String prefix,
             @RequestParam(defaultValue = "100") int maxKeys) {
         List<FileInfoDTO> dtoList = storageService.listFiles(bucketName, prefix, maxKeys);
-        List<FileInfoVO> voList = storageConverter.toVOList(dtoList);
-        // 设置bucketName
-        voList.forEach(vo -> vo.setBucketName(bucketName));
+        List<FileInfoVO> voList = dtoList.stream()
+                .map(dto -> {
+                    FileInfoVO vo = storageConverter.toVO(dto);
+                    return FileInfoVO.builder()
+                            .objectName(vo.getObjectName())
+                            .bucketName(bucketName)
+                            .size(vo.getSize())
+                            .contentType(vo.getContentType())
+                            .lastModified(vo.getLastModified())
+                            .url(vo.getUrl())
+                            .isDirectory(vo.getIsDirectory())
+                            .build();
+                })
+                .toList();
         return ResponseEntity.ok(voList);
     }
 

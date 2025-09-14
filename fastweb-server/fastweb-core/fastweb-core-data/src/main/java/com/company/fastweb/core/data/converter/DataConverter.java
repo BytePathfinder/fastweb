@@ -10,6 +10,7 @@ import com.company.fastweb.core.data.model.vo.TableInfoVO;
 import org.mapstruct.Mapper;
 import org.mapstruct.Mapping;
 
+import java.util.HashMap;
 import java.util.Map;
 
 /**
@@ -26,19 +27,24 @@ public interface DataConverter {
      * @param form 数据源配置表单
      * @return 配置Map
      */
-    @Mapping(target = "url", source = "url")
-    @Mapping(target = "username", source = "username")
-    @Mapping(target = "password", source = "password")
-    @Mapping(target = "driverClassName", source = "driverClassName")
-    @Mapping(target = "maximumPoolSize", source = "maximumPoolSize")
-    @Mapping(target = "minimumIdle", source = "minimumIdle")
-    @Mapping(target = "connectionTimeout", source = "connectionTimeout")
-    @Mapping(target = "idleTimeout", source = "idleTimeout")
-    @Mapping(target = "maxLifetime", source = "maxLifetime")
-    @Mapping(target = "connectionTestQuery", source = "connectionTestQuery")
-    @Mapping(target = "autoCommit", source = "autoCommit")
-    @Mapping(target = "readOnly", source = "readOnly")
-    Map<String, Object> formToConfigMap(DataSourceConfigForm form);
+    default HashMap<String, Object> formToConfigMap(DataSourceConfigForm form) {
+        HashMap<String, Object> configMap = new HashMap<>();
+        if (form != null) {
+            configMap.put("url", form.getUrl());
+            configMap.put("username", form.getUsername());
+            configMap.put("password", form.getPassword());
+            configMap.put("driverClassName", form.getDriverClassName());
+            configMap.put("maximumPoolSize", form.getMaximumPoolSize());
+            configMap.put("minimumIdle", form.getMinimumIdle());
+            configMap.put("connectionTimeout", form.getConnectionTimeout());
+            configMap.put("idleTimeout", form.getIdleTimeout());
+            configMap.put("maxLifetime", form.getMaxLifetime());
+            configMap.put("connectionTestQuery", form.getConnectionTestQuery());
+            configMap.put("autoCommit", form.getAutoCommit());
+            configMap.put("readOnly", form.getReadOnly());
+        }
+        return configMap;
+    }
 
     /**
      * 格式化数据库大小

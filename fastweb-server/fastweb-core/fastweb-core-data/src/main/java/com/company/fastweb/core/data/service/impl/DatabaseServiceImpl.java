@@ -7,6 +7,7 @@ import com.company.fastweb.core.data.service.DatabaseService;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.dao.DataAccessException;
+import org.springframework.jdbc.core.ConnectionCallback;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.stereotype.Service;
 
@@ -32,7 +33,7 @@ public class DatabaseServiceImpl implements DatabaseService {
         DatabaseInfoVO info = new DatabaseInfoVO();
         
         try {
-            jdbcTemplate.execute(connection -> {
+            jdbcTemplate.execute((ConnectionCallback<Void>) connection -> {
                 DatabaseMetaData metaData = connection.getMetaData();
                 info.setDatabaseProductName(metaData.getDatabaseProductName());
                 info.setDatabaseProductVersion(metaData.getDatabaseProductVersion());

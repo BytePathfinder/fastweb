@@ -1,0 +1,41 @@
+# FastWeb API文档配置
+fastweb:
+  doc:
+    # 是否启用API文档
+    enabled: true
+    # 文档基本信息
+    title: "FastWeb API文档"
+    description: "FastWeb企业级开发框架API文档"
+    version: "1.0.0"
+    author: "FastWeb Team"
+    email: "admin@fastweb.com"
+    license: "Apache 2.0"
+    license-url: "https://www.apache.org/licenses/LICENSE-2.0"
+    
+    # 服务器地址
+    server-url: "http://localhost:8080"
+    
+    # 扫描的包路径
+    base-packages:
+      - "com.company.fastweb"
+    
+    # 排除的路径
+    exclude-paths:
+      - "/error"
+      - "/actuator/**"
+      - "/swagger-ui/**"
+      - "/v3/api-docs/**"
+    
+    # 安全配置
+    security:
+      enabled: false
+      type: "Bearer"
+      token-name: "Authorization"
+      token-prefix: "Bearer "
+
+# Knife4j配置
+knife4j:
+  enable: true
+  setting:
+    language: zh_cn
+  production: false

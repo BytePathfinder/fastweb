@@ -32,6 +32,10 @@ import lombok.extern.slf4j.Slf4j;
 public class LocalStorageServiceImpl implements StorageService {
 
     private final StorageProperties storageProperties;
+    
+    public LocalStorageServiceImpl(StorageProperties storageProperties) {
+        this.storageProperties = storageProperties;
+    }
 
     @Override
     public String uploadFile(String bucketName, String objectName, InputStream inputStream, String contentType) {
@@ -58,7 +62,7 @@ public class LocalStorageServiceImpl implements StorageService {
 
     @Override
     public String uploadFile(String objectName, InputStream inputStream, String contentType) {
-        return uploadFile(storageProperties.getDefaultBucket(), objectName, inputStream, contentType);
+        return uploadFile(storageProperties.defaultBucket, objectName, inputStream, contentType);
     }
 
     @Override
@@ -81,7 +85,7 @@ public class LocalStorageServiceImpl implements StorageService {
 
     @Override
     public InputStream downloadFile(String objectName) {
-        return downloadFile(storageProperties.getDefaultBucket(), objectName);
+        return downloadFile(storageProperties.defaultBucket, objectName);
     }
 
     @Override
@@ -110,7 +114,7 @@ public class LocalStorageServiceImpl implements StorageService {
 
     @Override
     public boolean deleteFile(String objectName) {
-        return deleteFile(storageProperties.getDefaultBucket(), objectName);
+        return deleteFile(storageProperties.defaultBucket, objectName);
     }
 
     @Override
@@ -132,7 +136,7 @@ public class LocalStorageServiceImpl implements StorageService {
 
     @Override
     public boolean fileExists(String objectName) {
-        return fileExists(storageProperties.getDefaultBucket(), objectName);
+        return fileExists(storageProperties.defaultBucket, objectName);
     }
 
     @Override
@@ -169,7 +173,7 @@ public class LocalStorageServiceImpl implements StorageService {
 
     @Override
     public FileInfoDTO getFileInfo(String objectName) {
-        return getFileInfo(storageProperties.getDefaultBucket(), objectName);
+        return getFileInfo(storageProperties.defaultBucket, objectName);
     }
 
     @Override
@@ -220,7 +224,7 @@ public class LocalStorageServiceImpl implements StorageService {
 
     @Override
     public List<FileInfoDTO> listFiles(String prefix, int maxKeys) {
-        return listFiles(storageProperties.getDefaultBucket(), prefix, maxKeys);
+        return listFiles(storageProperties.defaultBucket, prefix, maxKeys);
     }
 
     @Override
@@ -332,13 +336,13 @@ public class LocalStorageServiceImpl implements StorageService {
      * 获取存储桶路径
      */
     private Path getBucketPath(String bucketName) {
-        return Paths.get(storageProperties.getLocal().getPath(), bucketName);
+        return Paths.get(storageProperties.local.path, bucketName);
     }
 
     /**
      * 获取对象访问URL
      */
     private String getObjectUrl(String bucketName, String objectName) {
-        return storageProperties.getLocal().getUrlPrefix() + "/" + bucketName + "/" + objectName;
+        return storageProperties.local.urlPrefix + "/" + bucketName + "/" + objectName;
     }
 }

@@ -2,7 +2,7 @@ package com.company.fastweb.core.message.service.impl;
 
 import com.company.fastweb.core.message.model.dto.SmsDTO;
 import com.company.fastweb.core.message.model.vo.SmsSendResultVO;
-import com.company.fastweb.core.message.properties.FastWebMessageProperties;
+import com.company.fastweb.core.message.config.MessageProperties;
 import com.company.fastweb.core.message.service.SmsService;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
@@ -26,7 +26,7 @@ import java.util.regex.Pattern;
 @RequiredArgsConstructor
 public class SmsServiceImpl implements SmsService {
 
-    private final FastWebMessageProperties properties;
+    private final MessageProperties properties;
 
     // 手机号格式验证正则（中国大陆）
     private static final Pattern PHONE_PATTERN = Pattern.compile(
@@ -42,7 +42,7 @@ public class SmsServiceImpl implements SmsService {
     public SmsSendResultVO sendVerifyCode(String phoneNumber, String code) {
         Map<String, String> params = new HashMap<>();
         params.put("code", code);
-        return sendTemplateSms(phoneNumber, properties.getSms().getTemplates().getVerifyCode(), params);
+        return sendTemplateSms(phoneNumber, "VERIFY_CODE_TEMPLATE", params);
     }
 
     @Override
@@ -50,21 +50,21 @@ public class SmsServiceImpl implements SmsService {
         Map<String, String> params = new HashMap<>();
         params.put("time", loginTime);
         params.put("ip", loginIp);
-        return sendTemplateSms(phoneNumber, properties.getSms().getTemplates().getLoginNotice(), params);
+        return sendTemplateSms(phoneNumber, "LOGIN_NOTICE_TEMPLATE", params);
     }
 
     @Override
     public SmsSendResultVO sendPasswordReset(String phoneNumber, String resetCode) {
         Map<String, String> params = new HashMap<>();
         params.put("code", resetCode);
-        return sendTemplateSms(phoneNumber, properties.getSms().getTemplates().getPasswordReset(), params);
+        return sendTemplateSms(phoneNumber, "PASSWORD_RESET_TEMPLATE", params);
     }
 
     @Override
     public SmsSendResultVO sendSystemNotice(String phoneNumber, String message) {
         Map<String, String> params = new HashMap<>();
         params.put("message", message);
-        return sendTemplateSms(phoneNumber, properties.getSms().getTemplates().getSystemNotice(), params);
+        return sendTemplateSms(phoneNumber, "SYSTEM_NOTICE_TEMPLATE", params);
     }
 
     @Override
@@ -239,13 +239,13 @@ public class SmsServiceImpl implements SmsService {
         List<Map<String, Object>> templates = new ArrayList<>();
         
         Map<String, Object> template1 = new HashMap<>();
-        template1.put("templateCode", properties.getSms().getTemplates().getVerifyCode());
+        template1.put("templateCode", "VERIFY_CODE_TEMPLATE");
         template1.put("templateName", "验证码模板");
         template1.put("templateContent", "您的验证码是${code}，5分钟内有效。");
         templates.add(template1);
         
         Map<String, Object> template2 = new HashMap<>();
-        template2.put("templateCode", properties.getSms().getTemplates().getLoginNotice());
+        template2.put("templateCode", "LOGIN_NOTICE_TEMPLATE");
         template2.put("templateName", "登录通知模板");
         template2.put("templateContent", "您于${time}在${ip}登录了系统。");
         templates.add(template2);

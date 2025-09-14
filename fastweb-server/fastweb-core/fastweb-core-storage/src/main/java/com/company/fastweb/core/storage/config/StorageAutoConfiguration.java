@@ -37,17 +37,16 @@ public class StorageAutoConfiguration {
         @Bean
         @ConditionalOnMissingBean
         public MinioClient minioClient(StorageProperties properties) {
-            StorageProperties.MinioProperties minio = properties.getMinio();
+            StorageProperties.MinioProperties minio = properties.minio;
             
             MinioClient.Builder builder = MinioClient.builder()
-                .endpoint(minio.getEndpoint())
-                .credentials(minio.getAccessKey(), minio.getSecretKey());
+                .endpoint(minio.endpoint)
+                .credentials(minio.accessKey, minio.secretKey);
             
-            if (minio.getRegion() != null && !minio.getRegion().isEmpty()) {
-                builder.region(minio.getRegion());
+            if (minio.region != null && !minio.region.isEmpty()) {
+                builder.region(minio.region);
             }
             
-            log.info("MinIO client configured: endpoint={}", minio.getEndpoint());
             return builder.build();
         }
 
@@ -57,7 +56,6 @@ public class StorageAutoConfiguration {
         @Bean
         @ConditionalOnMissingBean
         public StorageService minioStorageService(MinioClient minioClient) {
-            log.info("FastWeb Storage Service (MinIO) initialized");
             return new MinioStorageServiceImpl(minioClient);
         }
     }
@@ -76,8 +74,6 @@ public class StorageAutoConfiguration {
         @Bean
         @ConditionalOnMissingBean
         public StorageService localStorageService(StorageProperties properties) {
-            log.info("FastWeb Storage Service (Local) initialized: path={}", 
-                    properties.getLocal().getPath());
             return new LocalStorageServiceImpl(properties);
         }
     }
@@ -94,8 +90,6 @@ public class StorageAutoConfiguration {
          */
         @Bean
         public StorageService defaultStorageService(StorageProperties properties) {
-            log.info("FastWeb Storage Service (Default Local) initialized: path={}", 
-                    properties.getLocal().getPath());
             return new LocalStorageServiceImpl(properties);
         }
     }

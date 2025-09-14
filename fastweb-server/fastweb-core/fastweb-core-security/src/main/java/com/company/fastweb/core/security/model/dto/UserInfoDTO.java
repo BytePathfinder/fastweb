@@ -1,145 +1,157 @@
 package com.company.fastweb.core.security.model.dto;
 
+import lombok.AllArgsConstructor;
+import lombok.Builder;
 import lombok.Data;
+import lombok.NoArgsConstructor;
 
 import java.time.LocalDateTime;
+import java.util.List;
 import java.util.Set;
 
 /**
- * 用户信息传输对象
+ * 用户信息数据传输对象
  *
  * @author FastWeb
  */
 @Data
+@Builder
+@NoArgsConstructor
+@AllArgsConstructor
 public class UserInfoDTO {
-    
+
     /**
      * 用户ID
      */
     private Long userId;
-    
+
     /**
      * 用户名
      */
     private String username;
-    
+
     /**
      * 昵称
      */
     private String nickname;
-    
+
+    /**
+     * 真实姓名
+     */
+    private String realName;
+
     /**
      * 邮箱
      */
     private String email;
-    
+
     /**
      * 手机号
      */
     private String mobile;
-    
+
     /**
      * 头像
      */
     private String avatar;
-    
+
     /**
-     * 性别（0-未知，1-男，2-女）
+     * 性别：0-未知，1-男，2-女
      */
     private Integer gender;
-    
+
     /**
      * 生日
      */
     private LocalDateTime birthday;
-    
+
     /**
      * 部门ID
      */
     private Long deptId;
-    
+
     /**
      * 部门名称
      */
     private String deptName;
-    
+
     /**
-     * 岗位ID集合
+     * 岗位ID列表
      */
-    private Set<Long> postIds;
-    
+    private List<Long> postIds;
+
     /**
-     * 岗位名称集合
+     * 岗位名称列表
      */
-    private Set<String> postNames;
-    
+    private List<String> postNames;
+
     /**
-     * 角色ID集合
+     * 角色ID列表
      */
-    private Set<Long> roleIds;
-    
+    private List<Long> roleIds;
+
     /**
-     * 角色编码集合
+     * 角色编码列表
      */
-    private Set<String> roleCodes;
-    
+    private List<String> roleCodes;
+
     /**
-     * 角色名称集合
+     * 角色名称列表
      */
-    private Set<String> roleNames;
-    
+    private List<String> roleNames;
+
     /**
-     * 权限标识集合
+     * 权限标识列表
      */
     private Set<String> permissions;
-    
+
+    /**
+     * 菜单权限列表
+     */
+    private Set<String> menus;
+
     /**
      * 租户ID
      */
     private String tenantId;
-    
+
     /**
-     * 用户类型（1-系统用户，2-普通用户）
+     * 租户名称
+     */
+    private String tenantName;
+
+    /**
+     * 用户类型：1-系统用户，2-会员用户
      */
     private Integer userType;
-    
+
     /**
-     * 用户状态（0-正常，1-停用）
+     * 用户状态：0-禁用，1-启用
      */
     private Integer status;
-    
+
     /**
-     * 是否超级管理员
+     * 最后登录时间
      */
-    private Boolean isSuperAdmin;
-    
+    private LocalDateTime lastLoginTime;
+
     /**
-     * 是否管理员
+     * 最后登录IP
      */
-    private Boolean isAdmin;
-    
-    /**
-     * 登录时间
-     */
-    private LocalDateTime loginTime;
-    
-    /**
-     * 登录IP
-     */
-    private String loginIp;
-    
-    /**
-     * 登录设备
-     */
-    private String loginDevice;
-    
+    private String lastLoginIp;
+
     /**
      * 创建时间
      */
     private LocalDateTime createTime;
-    
+
     /**
-     * 更新时间
+     * 是否超级管理员
      */
-    private LocalDateTime updateTime;
+    private Boolean superAdmin;
+
+    /**
+     * 个人简介
+     */
+    private String remark;
 }

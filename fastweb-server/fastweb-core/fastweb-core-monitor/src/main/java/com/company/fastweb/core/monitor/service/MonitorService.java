@@ -1,20 +1,47 @@
 package com.company.fastweb.core.monitor.service;
 
+import com.company.fastweb.core.monitor.model.HealthStatus;
+import com.company.fastweb.core.monitor.model.SystemMetrics;
+
+import java.util.List;
 import java.util.Map;
 
 /**
- * 监控服务接口
+ * 系统监控服务接口
  *
  * @author FastWeb
  */
 public interface MonitorService {
 
     /**
-     * 获取系统信息
+     * 获取当前系统指标
      *
-     * @return 系统信息
+     * @return 系统指标
      */
-    Map<String, Object> getSystemInfo();
+    SystemMetrics getCurrentMetrics();
+
+    /**
+     * 获取历史系统指标
+     *
+     * @param minutes 过去多少分钟
+     * @return 历史指标列表
+     */
+    List<SystemMetrics> getHistoryMetrics(int minutes);
+
+    /**
+     * 获取应用健康状态
+     *
+     * @return 健康状态
+     */
+    HealthStatus getHealthStatus();
+
+    /**
+     * 检查特定组件健康状态
+     *
+     * @param componentName 组件名称
+     * @return 组件健康状态
+     */
+    HealthStatus.ComponentHealth checkComponentHealth(String componentName);
 
     /**
      * 获取JVM信息
@@ -24,48 +51,6 @@ public interface MonitorService {
     Map<String, Object> getJvmInfo();
 
     /**
-     * 获取内存信息
-     *
-     * @return 内存信息
-     */
-    Map<String, Object> getMemoryInfo();
-
-    /**
-     * 获取CPU信息
-     *
-     * @return CPU信息
-     */
-    Map<String, Object> getCpuInfo();
-
-    /**
-     * 获取磁盘信息
-     *
-     * @return 磁盘信息
-     */
-    Map<String, Object> getDiskInfo();
-
-    /**
-     * 获取网络信息
-     *
-     * @return 网络信息
-     */
-    Map<String, Object> getNetworkInfo();
-
-    /**
-     * 获取数据库连接信息
-     *
-     * @return 数据库连接信息
-     */
-    Map<String, Object> getDatabaseInfo();
-
-    /**
-     * 获取缓存信息
-     *
-     * @return 缓存信息
-     */
-    Map<String, Object> getCacheInfo();
-
-    /**
      * 获取应用信息
      *
      * @return 应用信息
@@ -73,51 +58,41 @@ public interface MonitorService {
     Map<String, Object> getApplicationInfo();
 
     /**
-     * 获取健康状态
+     * 获取环境信息
      *
-     * @return 健康状态
+     * @return 环境信息
      */
-    Map<String, Object> getHealthStatus();
+    Map<String, Object> getEnvironmentInfo();
 
     /**
-     * 获取性能指标
+     * 获取性能统计
      *
-     * @return 性能指标
+     * @return 性能统计
      */
-    Map<String, Object> getMetrics();
+    Map<String, Object> getPerformanceStats();
 
     /**
-     * 记录自定义指标
+     * 清理历史监控数据
      *
-     * @param name 指标名称
-     * @param value 指标值
-     * @param tags 标签
+     * @param retentionDays 保留天数
+     * @return 清理的记录数
      */
-    void recordMetric(String name, double value, String... tags);
+    int cleanHistoryData(int retentionDays);
 
     /**
-     * 增加计数器
-     *
-     * @param name 计数器名称
-     * @param tags 标签
+     * 开始监控
      */
-    void incrementCounter(String name, String... tags);
+    void startMonitoring();
 
     /**
-     * 记录计时器
-     *
-     * @param name 计时器名称
-     * @param duration 持续时间（毫秒）
-     * @param tags 标签
+     * 停止监控
      */
-    void recordTimer(String name, long duration, String... tags);
+    void stopMonitoring();
 
     /**
-     * 设置仪表盘值
+     * 监控是否正在运行
      *
-     * @param name 仪表盘名称
-     * @param value 值
-     * @param tags 标签
+     * @return 是否运行中
      */
-    void setGauge(String name, double value, String... tags);
+    boolean isMonitoring();
 }

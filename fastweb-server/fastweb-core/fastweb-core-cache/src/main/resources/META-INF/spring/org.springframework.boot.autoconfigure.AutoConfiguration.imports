@@ -1,1 +1,2 @@
+org.springframework.boot.autoconfigure.AutoConfiguration=\
 com.company.fastweb.core.cache.config.CacheAutoConfiguration

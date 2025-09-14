@@ -60,6 +60,38 @@ fastweb:
     local:
       path: ./uploads
       url-prefix: /api/storage/files
+      
+  # 监控模块配置
+  monitor:
+    enabled: true
+    
+  # 消息模块配置
+  message:
+    enabled: true
+    email:
+      enabled: false  # 默认关闭，需要时开启
+    sms:
+      enabled: false   # 默认关闭，需要时开启
+      
+  # 任务调度配置
+  task:
+    enabled: true
+    
+  # 审计日志配置
+  audit:
+    enabled: true
+    async: true
+    
+  # API文档配置
+  doc:
+    enabled: true
+    title: "FastWeb API Documentation"
+    version: "1.0.0"
+    description: "FastWeb 框架 API 文档"
+    
+  # 多租户配置
+  tenant:
+    enabled: false  # 默认关闭，需要时开启
 
 # MyBatis-Plus配置
 mybatis-plus:

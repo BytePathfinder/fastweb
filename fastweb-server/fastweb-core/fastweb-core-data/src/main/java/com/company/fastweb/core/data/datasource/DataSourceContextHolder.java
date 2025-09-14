@@ -20,12 +20,30 @@ public class DataSourceContextHolder {
     }
     
     /**
+     * 设置数据源名称（别名方法）
+     *
+     * @param dataSource 数据源名称
+     */
+    public static void setDataSource(String dataSource) {
+        setDataSourceName(dataSource);
+    }
+    
+    /**
      * 获取数据源名称
      *
      * @return 数据源名称
      */
     public static String getDataSourceName() {
         return DATA_SOURCE_NAME.get();
+    }
+    
+    /**
+     * 获取数据源名称（别名方法）
+     *
+     * @return 数据源名称
+     */
+    public static String getDataSource() {
+        return getDataSourceName();
     }
     
     /**

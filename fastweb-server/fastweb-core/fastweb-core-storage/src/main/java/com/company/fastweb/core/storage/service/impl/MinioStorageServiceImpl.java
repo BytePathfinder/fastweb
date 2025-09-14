@@ -36,12 +36,12 @@ import java.util.stream.Collectors;
 public class MinioStorageServiceImpl implements StorageService {
 
     private final MinioClient minioClient;
+    private String defaultBucket = "fastweb";
+    private String endpoint = "";
 
-    @Value("${fastweb.storage.minio.default-bucket:fastweb}")
-    private String defaultBucket;
-
-    @Value("${fastweb.storage.minio.endpoint:}")
-    private String endpoint;
+    public MinioStorageServiceImpl(MinioClient minioClient) {
+        this.minioClient = minioClient;
+    }
 
     @Override
     public String uploadFile(String bucketName, String objectName, InputStream inputStream, String contentType) {
